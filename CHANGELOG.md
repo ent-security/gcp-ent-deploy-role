@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.7](https://github.com/ent-security/gcp-ent-deploy-role/compare/v1.0.6...v1.0.7) (2026-12-21)
+
+
+### Dependencies
+
+* bump the actions group across 1 directory with 4 updates ([#29](https://github.com/ent-security/gcp-ent-deploy-role/issues/29)) ([91f7123](https://github.com/ent-security/gcp-ent-deploy-role/commit/91f7123d91e0b677d480a59a6e923ea6b4dc1f75))
+
 ## [1.0.6](https://github.com/ent-security/gcp-ent-deploy-role/compare/v1.0.5...v1.0.6) (2026-12-21)
 
 
