@@ -135,7 +135,7 @@ Not conditionally scoped: `compute.*` IAM does not support `resource.name` condi
 | `compute.subnetworks.*` (create, get, list, update, delete, expandIpCidrRange, use, useExternalIp, getIamPolicy, setIamPolicy) | Subnet management, used by GKE. |
 | `compute.firewalls.*` (create, get, list, update, delete) | Firewall rules around GKE + Cloud SQL. |
 | `compute.disks.*` (create, get, list, update, delete, use, useReadOnly, setLabels, getIamPolicy, setIamPolicy) | OpenSearch persistent disks. |
-| `compute.globalAddresses.*` + `compute.addresses.*` | Private Service Connect endpoints, Grafana static IP, Cloud SQL private-IP allocation range, ingest LB static IP. |
+| `compute.globalAddresses.*` + `compute.addresses.*` | Private Service Connect endpoints, Grafana static IP, Cloud SQL private-IP allocation range, ingest LB static IP, Cloud NAT egress addresses. `setLabels` on both: GCP checks it when Tofu creates an address with labels. |
 | `compute.globalForwardingRules.*` + `compute.forwardingRules.*` | PSC forwarding rule, ingest LB :80 / :443 forwarding rules. |
 | `compute.backendServices.*` (create, get, list, update, delete, use) | Ingest LB BackendService — Tofu-owned so `custom_request_headers` for mTLS cert forwarding survives reconciles (the GKE Gateway controller strips them). |
 | `compute.healthChecks.*` (create, get, list, update, delete, use, useReadOnly) | HTTPS health check fronting the ingest BackendService. |

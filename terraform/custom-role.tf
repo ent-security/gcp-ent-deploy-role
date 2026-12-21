@@ -34,6 +34,7 @@ resource "google_project_iam_custom_role" "unscoped" {
     "compute.addresses.deleteInternal",
     "compute.addresses.get",
     "compute.addresses.list",
+    "compute.addresses.setLabels",
     "compute.addresses.use",
     "compute.addresses.useInternal",
     "compute.backendServices.create",
