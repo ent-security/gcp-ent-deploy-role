@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.6](https://github.com/ent-security/gcp-ent-deploy-role/compare/v1.0.5...v1.0.6) (2026-12-21)
+
+
+### Bug Fixes
+
+* **role:** allow labeling regional addresses for Cloud NAT ([#30](https://github.com/ent-security/gcp-ent-deploy-role/issues/30)) ([cb1af81](https://github.com/ent-security/gcp-ent-deploy-role/commit/cb1af81c5c4d7dd75b3c7d83d4f86acd7ddba24a))
+
 ## [1.0.5](https://github.com/ent-security/gcp-ent-deploy-role/compare/v1.0.4...v1.0.5) (2026-11-14)
 
 
