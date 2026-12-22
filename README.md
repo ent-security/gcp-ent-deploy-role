@@ -231,3 +231,5 @@ If a future Ent feature requires one of these, a new version of this module will
 ## Versioning
 
 Tagged releases (`v1.0.0`, `v1.1.0`, …). Pin `ref=<tag>` in the module source for production. The changelog in each release lists added, removed, or renamed permissions so you can audit the diff before upgrading.
+
+Both custom roles end their description with `[ent:deploy-role-version=<version>]` (from `version.txt`), so Ent Home can tell which release a project runs (`iam.roles.get`, which the deployer already holds) and match it against the platform release being deployed. GCP custom roles take no labels, so the description carries it. Deploying from `ref=main` reports the last release, not unreleased commits.
