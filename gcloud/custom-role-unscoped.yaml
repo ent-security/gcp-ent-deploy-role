@@ -1,6 +1,6 @@
 # Consumed by `gcloud iam roles create entHomeDeployerUnscoped --file=<this>`.
 title: "Ent Home Deployer (Unscoped)"
-description: "Permissions for Ent Home to manage GCP services whose IAM does not support resource-name conditions."
+description: "Permissions for Ent Home to manage GCP services whose IAM does not support resource-name conditions. [ent:deploy-role-version=1.0.6]" # x-release-please-version
 stage: "GA"
 includedPermissions:
   # Compute: networks, subnets, firewalls, disks, addresses

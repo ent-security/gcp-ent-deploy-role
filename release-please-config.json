@@ -18,6 +18,9 @@
     { "type": "style", "section": "Styles", "hidden": true }
   ],
   "packages": {
-    ".": { "package-name": "gcp-ent-deploy-role" }
+    ".": {
+      "package-name": "gcp-ent-deploy-role",
+      "extra-files": ["gcloud/custom-role-scoped.yaml", "gcloud/custom-role-unscoped.yaml"]
+    }
   }
 }

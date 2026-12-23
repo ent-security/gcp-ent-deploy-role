@@ -16,13 +16,21 @@
 # scoped by IAM Conditions and are granted via the unscoped role. This is a
 # GCP IAM limitation, not a design choice.
 
+# Ent Home reads the deploy-role release back from either role's description
+# (iam.roles.get) to match it against the platform release being deployed.
+# GCP custom roles take no labels, so the description carries it.
+# version.txt is bumped by release-please on each release.
+locals {
+  version_marker = "[ent:deploy-role-version=${trimspace(file("${path.module}/../version.txt"))}]"
+}
+
 # --- Unscoped role: services that cannot use resource conditions ---
 
 resource "google_project_iam_custom_role" "unscoped" {
   project     = var.project_id
   role_id     = var.custom_role_unscoped_id
   title       = "Ent Home Deployer (Unscoped)"
-  description = "Permissions for Ent Home to manage GCP services whose IAM does not support resource-name conditions. Granted unconditionally at the project level."
+  description = "Permissions for Ent Home to manage GCP services whose IAM does not support resource-name conditions. Granted unconditionally at the project level. ${local.version_marker}"
   stage       = "GA"
 
   depends_on = [google_project_service.required]
@@ -344,7 +352,7 @@ resource "google_project_iam_custom_role" "scoped" {
   project     = var.project_id
   role_id     = var.custom_role_scoped_id
   title       = "Ent Home Deployer (Scoped)"
-  description = "Permissions for Ent Home to manage Ent-prefixed resources in services that support IAM resource-name conditions. Bound conditionally, one binding per service."
+  description = "Permissions for Ent Home to manage Ent-prefixed resources in services that support IAM resource-name conditions. Bound conditionally, one binding per service. ${local.version_marker}"
   stage       = "GA"
 
   depends_on = [google_project_service.required]

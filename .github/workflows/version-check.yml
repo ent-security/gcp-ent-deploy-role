@@ -1,0 +1,25 @@
+name: Version check
+# The gcloud role YAMLs carry the release in their description (bumped by
+# release-please via extra-files); fail if one drifts from version.txt or loses
+# its marker. Terraform reads version.txt directly, so it cannot drift.
+on:
+  pull_request:
+    paths:
+      - 'gcloud/custom-role-*.yaml'
+      - 'version.txt'
+      - 'release-please-config.json'
+      - '.github/workflows/version-check.yml'
+permissions:
+  contents: read
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: gcloud role descriptions match version.txt
+        run: |
+          v=$(tr -d '[:space:]' < version.txt)
+          for f in gcloud/custom-role-*.yaml; do
+            grep -qF "[ent:deploy-role-version=$v]\" # x-release-please-version" "$f" \
+              || { echo "::error file=$f::description must end with [ent:deploy-role-version=$v] and carry the x-release-please-version marker"; exit 1; }
+          done
